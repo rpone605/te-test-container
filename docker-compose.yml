@@ -1,0 +1,21 @@
+services:
+  thousandeyes-agent:
+    build: .
+    container_name: te-agent
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      # Replace this with your token or use an .env file
+      TEAGENT_ACCOUNT_TOKEN: "fhv05dbvn01srp2nspbpsvls2ryks94u"
+
+    volumes:
+      - ./logs:/var/log
+      - ./data:/var/lib/te-agent
+    healthcheck:
+      test: ["CMD", "pgrep", "te-agent"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
