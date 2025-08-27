@@ -13,4 +13,11 @@ if ! command -v te-agent > /dev/null; then
 fi
 
 echo "Starting ThousandEyes agent..."
-exec /etc/init.d/te-agent start -f
+# Start agent in foreground if possible
+if command -v te-agent > /dev/null; then
+  exec te-agent
+else
+  # Fallback: start service and tail log to keep container alive
+  /etc/init.d/te-agent start
+  tail -F /var/log/te-agent.log
+fi
